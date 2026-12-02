@@ -1,7 +1,7 @@
 # SARIQAMA — Documentación de Desarrollo
 
 > Archivo vivo — se actualiza al final de cada sesión de trabajo.
-> Última actualización: 2026-10-20 (Sesión 17)
+> Última actualización: 2026-12-01 (Sesión 18)
 
 ---
 
@@ -645,6 +645,26 @@ Fuente: CDC Yellow Book 2026. Revisado: 2026-05.
 ---
 
 ## 🔄 Historial de sesiones
+
+### Sesión 18 — 2026-12-01
+
+**Contexto:** La web pasa a ser solo una landing informativa; el foco es la app móvil. Se quita registro e inicio de sesión del sitio.
+
+**Cambios:**
+- `src/middleware.ts`: ya no consulta Supabase. Solo `/`, `/terminos` y `/api/keepalive` son públicas; cualquier otra ruta (`/login`, `/registro`, `/dashboard`, `/viaje`, `/perfil`, `/api/reporte`…) redirige a `/`.
+- `src/app/actions/auth.ts`: `registrar` e `iniciarSesion` quedan desactivadas (devuelven un error) porque las Server Actions se pueden invocar por POST aunque se oculte el formulario. `cerrarSesion` y `eliminarCuenta` se mantienen.
+- `src/app/(auth)/login/page.tsx` y `registro/page.tsx`: redirigen a `/`.
+- `src/app/page.tsx`: CTAs de registro/login reemplazados por "App móvil" (ancla `#app-movil`) y un mailto a contacto@sariqama.com; footer sin enlaces de cuenta.
+- `src/app/terminos/page.tsx`: "Crear cuenta" pasa a "Volver al inicio".
+
+**Pendientes:**
+- Reemplazar el mailto por los enlaces reales a App Store / Google Play cuando la app esté publicada.
+- Las rutas `(app)` siguen en el código pero son inalcanzables; decidir si se eliminan.
+- Usuarios web existentes ya no pueden entrar por la web (siguen usando la app móvil con las mismas credenciales).
+- Redirigir el correo de confirmación de Supabase (Site URL / redirect) a un deep link de la app si aplica.
+- No se probó build ni navegador.
+
+**Archivos modificados:** `src/middleware.ts`, `src/app/actions/auth.ts`, `src/app/(auth)/login/page.tsx`, `src/app/(auth)/registro/page.tsx`, `src/app/page.tsx`, `src/app/terminos/page.tsx`
 
 ### Sesión 17 — 2026-10-20
 

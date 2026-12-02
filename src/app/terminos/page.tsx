@@ -15,8 +15,8 @@ export default function TerminosPage() {
           <Link href="/" className="flex items-center">
             <Image src="/logo.png" alt="SARIQAMA" width={120} height={36} className="h-8 w-auto object-contain" />
           </Link>
-          <Link href="/registro" className="text-sm text-[#2D9E8C] font-semibold hover:text-[#237F70] transition-colors">
-            Crear cuenta →
+          <Link href="/" className="text-sm text-[#2D9E8C] font-semibold hover:text-[#237F70] transition-colors">
+            Volver al inicio →
           </Link>
         </div>
       </header>

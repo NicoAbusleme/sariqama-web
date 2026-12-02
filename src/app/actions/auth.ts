@@ -3,81 +3,23 @@
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { redirect } from 'next/navigation'
-import { headers } from 'next/headers'
-import { loginRatelimit, registroRatelimit } from '@/lib/ratelimit'
-import { registroSchema, loginSchema } from '@/lib/validators/schemas'
+
+// Registro e inicio de sesión DESACTIVADOS en la web (2026-12-01): el sitio es solo
+// una landing informativa y el foco es la app móvil (que usa Supabase Auth directo).
+// Se dejan las firmas para no romper los imports de las páginas antiguas; las Server
+// Actions son alcanzables por POST, así que no basta con ocultar los formularios.
+const AUTH_WEB_DESACTIVADO = {
+  error: 'El registro y el inicio de sesión ya no están disponibles en la web. Usa la app móvil de SARIQAMA.',
+}
 
 export async function registrar(formData: FormData) {
-  // Rate limiting: máx 5 registros por IP en 1 hora
-  const ip = (await headers()).get('x-forwarded-for')?.split(',')[0]?.trim() ?? '127.0.0.1'
-  const { success } = await registroRatelimit.limit(ip)
-  if (!success) {
-    return { error: 'Demasiados intentos de registro desde esta dirección. Intenta de nuevo en una hora.' }
-  }
-
-  const supabase = await createClient()
-  const adminClient = createAdminClient()
-
-  const parsed = registroSchema.safeParse({
-    email:        formData.get('email'),
-    password:     formData.get('password'),
-    nombreFamilia: formData.get('nombreFamilia'),
-  })
-  if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? 'Datos inválidos' }
-  }
-  const { email, password, nombreFamilia } = parsed.data
-
-  const { data, error } = await supabase.auth.signUp({ email, password })
-
-  if (error) {
-    return { error: error.message }
-  }
-
-  // data.user puede ser null si el email ya existe como usuario no confirmado
-  if (!data.user) {
-    return { error: 'No se pudo crear la cuenta. Si ya tienes una cuenta, inicia sesión.' }
-  }
-
-  // Usamos el admin client para garantizar el insert sin importar el estado de la sesión o RLS
-  const { error: familiaError } = await adminClient
-    .from('familias')
-    .insert({ user_id: data.user.id, nombre: nombreFamilia })
-
-  if (familiaError) {
-    return { error: familiaError.message }
-  }
-
-  redirect('/onboarding')
+  void formData
+  return AUTH_WEB_DESACTIVADO
 }
 
 export async function iniciarSesion(formData: FormData) {
-  // Rate limiting: máx 5 intentos por IP en 15 minutos
-  const ip = (await headers()).get('x-forwarded-for')?.split(',')[0]?.trim() ?? '127.0.0.1'
-  const { success, remaining } = await loginRatelimit.limit(ip)
-  if (!success) {
-    return { error: `Demasiados intentos fallidos. Espera unos minutos antes de volver a intentarlo.` }
-  }
-
-  const parsed = loginSchema.safeParse({
-    email:    formData.get('email'),
-    password: formData.get('password'),
-  })
-  if (!parsed.success) {
-    return { error: 'Correo o contraseña incorrectos.' }
-  }
-
-  const supabase = await createClient()
-  const { email, password } = parsed.data
-
-  const { error } = await supabase.auth.signInWithPassword({ email, password })
-
-  if (error) {
-    const aviso = remaining <= 1 ? ` (${remaining} intento${remaining === 1 ? '' : 's'} restante)` : ''
-    return { error: `Correo o contraseña incorrectos.${aviso}` }
-  }
-
-  redirect('/dashboard')
+  void formData
+  return AUTH_WEB_DESACTIVADO
 }
 
 export async function cerrarSesion() {

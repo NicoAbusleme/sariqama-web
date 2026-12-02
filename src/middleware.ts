@@ -1,48 +1,20 @@
-import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
-export async function middleware(request: NextRequest) {
-  let supabaseResponse = NextResponse.next({ request })
+// El sitio web es solo una landing informativa: el registro, el inicio de sesión
+// y la app (dashboard, viajes, perfil…) viven en la app móvil.
+// Cualquier ruta que no sea pública se redirige a la portada.
+// /api/keepalive lo usa un cron para mantener activo Supabase: debe seguir accesible.
+const PUBLIC_PATHS = ['/', '/terminos', '/api/keepalive']
 
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll()
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) =>
-            request.cookies.set(name, value)
-          )
-          supabaseResponse = NextResponse.next({ request })
-          cookiesToSet.forEach(({ name, value, options }) =>
-            supabaseResponse.cookies.set(name, value, options)
-          )
-        },
-      },
-    }
-  )
+export function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl
 
-  const { data: { user } } = await supabase.auth.getUser()
-
-  // Rutas protegidas — redirige al login si no hay sesión
-  const protectedPaths = ['/dashboard', '/onboarding', '/viaje', '/advisor', '/teleorientacion', '/perfil']
-  const isProtected = protectedPaths.some(path =>
-    request.nextUrl.pathname.startsWith(path)
-  )
-
-  if (isProtected && !user) {
-    return NextResponse.redirect(new URL('/login', request.url))
+  // Las rutas públicas pasan; los assets estáticos ya quedan fuera por el matcher.
+  if (PUBLIC_PATHS.includes(pathname)) {
+    return NextResponse.next()
   }
 
-  // Si ya está logueado, no mostrar login/registro
-  if (user && (request.nextUrl.pathname === '/login' || request.nextUrl.pathname === '/registro')) {
-    return NextResponse.redirect(new URL('/dashboard', request.url))
-  }
-
-  return supabaseResponse
+  return NextResponse.redirect(new URL('/', request.url))
 }
 
 export const config = {

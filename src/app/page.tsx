@@ -21,8 +21,8 @@ const PLANES = [
     precio: "Gratis",
     precioSub: "siempre",
     featured: false,
-    cta: "Empezar gratis",
-    ctaHref: "/registro",
+    cta: "Ver en la app",
+    ctaHref: "#app-movil",
     ctaStyle: "bg-[#1A3D5C] hover:bg-[#254E72] text-white",
     items: [
       { texto: "Perfil de viaje familiar",          ok: true  },
@@ -40,8 +40,8 @@ const PLANES = [
     precio: "USD 19–29",
     precioSub: "por viaje",
     featured: true,
-    cta: "Solicitar acceso",
-    ctaHref: "/registro",
+    cta: "Ver en la app",
+    ctaHref: "#app-movil",
     ctaStyle: "bg-[#2D9E8C] hover:bg-[#237F70] text-white",
     items: [
       { texto: "Perfil de viaje familiar",          ok: true  },
@@ -59,8 +59,8 @@ const PLANES = [
     precio: "USD 29–39",
     precioSub: "por evento",
     featured: false,
-    cta: "Solicitar acceso",
-    ctaHref: "/registro",
+    cta: "Ver en la app",
+    ctaHref: "#app-movil",
     ctaStyle: "bg-[#D4A338] hover:bg-[#B8892C] text-white",
     items: [
       { texto: "Perfil de viaje familiar",          ok: true },
@@ -111,20 +111,13 @@ export default function LandingPage() {
             <a href="#destinos" className="hover:text-white transition-colors font-medium">Destinos</a>
           </div>
           <div className="flex items-center gap-3">
-            <Link href="/login">
-              <Button variant="ghost" size="sm"
-                className="font-medium text-sm"
-                style={{ color: 'rgba(255,255,255,0.5)' }}>
-                Iniciar sesión
-              </Button>
-            </Link>
-            <Link href="/registro">
+            <a href="#app-movil">
               <Button size="sm"
                 className="bg-[#2D9E8C] hover:bg-[#237F70] text-white rounded-xl font-semibold px-5 text-sm"
                 style={{ boxShadow: '0 4px 14px rgba(45,158,140,0.35)' }}>
-                Empezar gratis
+                App móvil
               </Button>
-            </Link>
+            </a>
           </div>
         </div>
       </nav>
@@ -181,24 +174,24 @@ export default function LandingPage() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3">
-                <Link href="/registro">
+                <a href="#app-movil">
                   <Button size="lg"
                     className="bg-[#2D9E8C] hover:bg-[#237F70] text-white font-bold px-8 h-14 rounded-2xl text-base w-full sm:w-auto transition-all duration-200 hover:-translate-y-0.5"
                     style={{ boxShadow: '0 8px 32px rgba(45,158,140,0.35)' }}>
-                    Crear mi viaje gratis
+                    Conoce la app móvil
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
-                </Link>
-                <Link href="/login">
+                </a>
+                <a href="#como-funciona">
                   <Button size="lg" variant="ghost"
                     className="rounded-2xl text-sm w-full sm:w-auto h-14 px-6 font-medium"
                     style={{
                       color: 'rgba(255,255,255,0.50)',
                       border: '1px solid rgba(255,255,255,0.10)',
                     }}>
-                    Ya tengo cuenta
+                    Cómo funciona
                   </Button>
-                </Link>
+                </a>
               </div>
             </div>
 
@@ -464,14 +457,14 @@ export default function LandingPage() {
                   style={{ color: 'rgba(255,255,255,0.55)' }}>Empieza hoy</p>
                 <h3 className="text-xl font-semibold text-white"
                   style={{ fontFamily: "var(--font-fraunces)" }}>
-                  Gratis.<br />Sin tarjeta.
+                  Todo en tu<br />celular.
                 </h3>
               </div>
-              <Link href="/registro">
+              <a href="#app-movil">
                 <div className="flex items-center gap-2 bg-white text-[#1A7A6B] font-bold text-sm px-4 py-2.5 rounded-xl w-fit hover-lift cursor-pointer">
-                  Crear cuenta <ArrowRight className="h-4 w-4" />
+                  Ver la app <ArrowRight className="h-4 w-4" />
                 </div>
-              </Link>
+              </a>
             </div>
 
             {/* Card 8: Testimonial — col-span-2 */}
@@ -516,11 +509,11 @@ export default function LandingPage() {
                 style={{ color: 'rgba(255,255,255,0.35)' }}>
                 De cero a completamente preparado en menos de 5 minutos.
               </p>
-              <Link href="/registro">
+              <a href="#app-movil">
                 <div className="inline-flex items-center gap-2 bg-[#2D9E8C] hover:bg-[#237F70] text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-colors cursor-pointer">
-                  Empezar gratis <ArrowRight className="h-4 w-4" />
+                  Conoce la app <ArrowRight className="h-4 w-4" />
                 </div>
-              </Link>
+              </a>
             </div>
 
             {/* Steps */}
@@ -611,7 +604,7 @@ export default function LandingPage() {
               Elige tu nivel de protección
             </h2>
             <p className="text-slate-400 text-sm max-w-md mx-auto">
-              Empieza gratis. Escala según lo que tu familia necesita.
+              Disponibles desde la app móvil. Escala según lo que tu familia necesita.
             </p>
           </div>
 
@@ -657,12 +650,12 @@ export default function LandingPage() {
                 </div>
                 {/* CTA */}
                 <div className="bg-white px-6 pb-6">
-                  <Link href={plan.ctaHref} className="block">
+                  <a href={plan.ctaHref} className="block">
                     <Button className={`w-full rounded-xl font-semibold h-11 ${plan.ctaStyle}`}
                       style={{ boxShadow: plan.featured ? 'var(--shadow-md)' : 'none' }}>
                       {plan.cta}
                     </Button>
-                  </Link>
+                  </a>
                 </div>
               </div>
             ))}
@@ -678,7 +671,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── CTA FINAL ─────────────────────────────────────────────────────────── */}
-      <section className="py-32 px-6 relative overflow-hidden"
+      <section id="app-movil" className="py-32 px-6 relative overflow-hidden"
         style={{ background: 'linear-gradient(160deg, #1A3D5C 0%, #07192A 100%)' }}>
         <div className="absolute inset-0 pointer-events-none" style={{
           backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px)',
@@ -695,7 +688,7 @@ export default function LandingPage() {
               color: 'rgba(255,255,255,0.45)',
             }}>
             <span className="w-1.5 h-1.5 rounded-full bg-[#2D9E8C] animate-pulse" />
-            Gratis para empezar
+            App móvil
           </div>
           <h2 className="font-semibold text-white mb-6 leading-tight"
             style={{ fontFamily: "var(--font-fraunces)", fontSize: 'clamp(2.5rem, 6vw, 4.5rem)' }}>
@@ -703,18 +696,18 @@ export default function LandingPage() {
           </h2>
           <p className="text-lg mb-10 max-w-md mx-auto"
             style={{ color: 'rgba(255,255,255,0.40)' }}>
-            Crea el perfil de tu familia en minutos y obtén tu primer reporte sanitario completo.
+            Crea el perfil de tu familia en minutos desde la app móvil de SARIQAMA y obtén tu primer reporte sanitario completo.
           </p>
-          <Link href="/registro">
+          <a href="mailto:contacto@sariqama.com?subject=Quiero%20la%20app%20m%C3%B3vil%20de%20SARIQAMA">
             <Button size="lg"
               className="bg-[#2D9E8C] hover:bg-[#237F70] text-white font-bold px-12 h-14 rounded-2xl text-base transition-all duration-200 hover:-translate-y-0.5"
               style={{ boxShadow: '0 8px 32px rgba(45,158,140,0.40)' }}>
-              Empezar gratis
+              Quiero la app
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
-          </Link>
+          </a>
           <p className="text-xs mt-5" style={{ color: 'rgba(255,255,255,0.20)' }}>
-            Sin tarjeta de crédito · Sin suscripción
+            Escríbenos y te avisamos cuando esté disponible para tu celular
           </p>
         </div>
       </section>
@@ -742,7 +735,7 @@ export default function LandingPage() {
               </p>
               <div className="mt-5 flex items-center gap-2">
                 <div className="w-1.5 h-1.5 rounded-full bg-[#2D9E8C] animate-pulse" />
-                <span className="text-[11px] text-[#2D9E8C] font-semibold">Piloto activo · Acceso gratuito</span>
+                <span className="text-[11px] text-[#2D9E8C] font-semibold">Piloto activo · App móvil</span>
               </div>
             </div>
             <div>
@@ -752,8 +745,7 @@ export default function LandingPage() {
                 {[
                   { href: '#features', label: 'Features' },
                   { href: '#planes',   label: 'Planes'   },
-                  { href: '/login',    label: 'Iniciar sesión' },
-                  { href: '/registro', label: 'Registrarse'    },
+                  { href: '#app-movil', label: 'App móvil' },
                 ].map(l => (
                   <a key={l.label} href={l.href}
                     className="text-sm transition-colors hover:text-white"
