@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronLeft, Send, Clock, Shield, Star } from 'lucide-react'
+import { Send, Clock, Shield, Star } from 'lucide-react'
 import Link from 'next/link'
 
 const MOTIVOS = [

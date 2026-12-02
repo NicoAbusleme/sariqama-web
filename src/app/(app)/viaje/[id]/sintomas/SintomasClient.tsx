@@ -79,10 +79,10 @@ export function SintomasClient({ viajeId, viajeros }: Props) {
   const nombreEvaluado  = modoInvitado ? (nombreInvitado.trim() || 'Invitado') : viajeroSel?.nombre
 
   function toggleSintoma(key: string) {
-    setSintomas(prev => { const n = new Set(prev); n.has(key) ? n.delete(key) : n.add(key); return n })
+    setSintomas(prev => { const n = new Set(prev); if (n.has(key)) n.delete(key); else n.add(key); return n })
   }
   function toggleExposicion(key: string) {
-    setExposiciones(prev => { const n = new Set(prev); n.has(key) ? n.delete(key) : n.add(key); return n })
+    setExposiciones(prev => { const n = new Set(prev); if (n.has(key)) n.delete(key); else n.add(key); return n })
   }
 
   function evaluar() {

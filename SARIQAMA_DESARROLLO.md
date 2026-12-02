@@ -656,6 +656,7 @@ Fuente: CDC Yellow Book 2026. Revisado: 2026-05.
 - `src/app/(auth)/login/page.tsx` y `registro/page.tsx`: redirigen a `/`.
 - `src/app/page.tsx`: CTAs de registro/login reemplazados por "App móvil" (ancla `#app-movil`) y un mailto a contacto@sariqama.com; footer sin enlaces de cuenta.
 - `src/app/terminos/page.tsx`: "Crear cuenta" pasa a "Volver al inicio".
+- Limpieza de lint: `api/reporte/[viajeId]/route.ts` tipa el elemento como `ReactElement<DocumentProps>` (sin `any`); se quitan imports/variables sin uso (`ChevronLeft` en TeleorientacionClient, `Font` en ReportePDF, `_accentClass` en collapsible-section); en SintomasClient los ternarios-sentencia pasan a `if/else`.
 
 **Pendientes:**
 - Reemplazar el mailto por los enlaces reales a App Store / Google Play cuando la app esté publicada.

@@ -27,7 +27,6 @@ export function CollapsibleSection({
   countLabel = 'items',
   defaultOpen = true,
   accentDot,
-  accentClass: _accentClass, // aceptado por compat, ignorado visualmente
   children,
   className,
 }: CollapsibleSectionProps) {

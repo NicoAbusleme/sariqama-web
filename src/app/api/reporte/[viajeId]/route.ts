@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getDestinoBySlug } from '@/lib/content/destinos'
-import { renderToBuffer } from '@react-pdf/renderer'
+import { renderToBuffer, type DocumentProps } from '@react-pdf/renderer'
 import { ReportePDF } from '@/lib/pdf/ReportePDF'
 import React, { type ReactElement } from 'react'
 import { decryptViajero } from '@/lib/crypto'
@@ -92,7 +92,7 @@ export async function GET(
       generadoEn,
     }
 
-    const element = React.createElement(ReportePDF, { data }) as ReactElement<any>
+    const element = React.createElement(ReportePDF, { data }) as unknown as ReactElement<DocumentProps>
     const buffer = await renderToBuffer(element)
 
     // Nombre del archivo: sariqama-familia-destino.pdf
